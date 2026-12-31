@@ -40,6 +40,11 @@ Also includes homepage search/filter, individual SEO metadata, About, Contact, P
 ## Cloudflare deployment
 This project uses OpenNext Cloudflare adapter. It deploys to a Cloudflare Worker with static assets (not legacy Pages static export).
 
+For Cloudflare Workers Builds, use `npm run cf:build` as the build command and
+`npx wrangler deploy` as the deploy command. Keep `npm run build` as the Next.js
+build command; the OpenNext adapter runs it internally before creating the
+`.open-next` Worker output.
+
 ```bash
 npm install
 npx wrangler login
