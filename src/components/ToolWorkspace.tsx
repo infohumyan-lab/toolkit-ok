@@ -1,5 +1,5 @@
 "use client";
-import{useMemo,useState}from"react";import QRCode from"qrcode";import{PDFDocument}from"pdf-lib";import{Copy,Download,WandSparkles,Upload,FilePlus2}from"lucide-react";import type{ToolItem}from"@/data/tools";
+import{useMemo,useState}from"react";import QRCode from"qrcode";import{PDFDocument}from"pdf-lib";import{Copy,Download,WandSparkles,Upload,FilePlus2}from"lucide-react";import type{ToolItem as ToolDefinition}from"@/data/tools";type ToolItem=Pick<ToolDefinition,"name"|"description"|"category"|"mode">;
 type F=File;
 export default function ToolWorkspace({tool}:{tool:ToolItem}){const[text,setText]=useState("");const[result,setResult]=useState("");const[msg,setMsg]=useState("");const[files,setFiles]=useState<F[]>([]);const[imgUrl,setImgUrl]=useState("");const[qr,setQr]=useState("");const[quality,setQuality]=useState(.75);const[w,setW]=useState("800");const[h,setH]=useState("600");const[dob,setDob]=useState("");const[dateA,setDateA]=useState("");const[dateB,setDateB]=useState("");const[num,setNum]=useState("250");const[pct,setPct]=useState("15");const[subject,setSubject]=useState("");const[tone,setTone]=useState("Professional");const[range,setRange]=useState("1");const[decode,setDecode]=useState(false);
 const words=useMemo(()=>text.trim()?text.trim().split(/\s+/).length:0,[text]);const chars=text.length;
