@@ -380,9 +380,6 @@ export default function ImageToolWorkspace({ tool }: { tool: ToolItem }) {
           {message}
         </p>
       )}
-      <div className="ad-slot" style={{ marginTop: 30 }}>
-        ADVERTISEMENT PLACEHOLDER · Add approved AdSense code only after approval
-      </div>
     </section>
   );
 }

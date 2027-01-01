@@ -35,7 +35,7 @@ export default function Home(){
      <form className="hero-search" onSubmit={e=>{e.preventDefault();setC("All");document.getElementById("all-tools")?.scrollIntoView({behavior:"smooth"});}}>
       <Search size={23}/><input aria-label="Search for a tool" placeholder="Search for a tool..." value={q} onChange={e=>setQ(e.target.value)}/><button type="submit">Search</button>
      </form>
-     <div className="hero-benefits"><span><Zap size={17} className="yellow"/> Lightning Fast</span><span><ShieldCheck size={18} className="mint"/> 100% Secure</span><span><LockKeyhole size={16} className="coral"/> No Signup Required</span></div>
+     <div className="hero-benefits"><span><Zap size={17} className="yellow"/> Lightning Fast</span><span><ShieldCheck size={18} className="mint"/> Privacy-conscious</span><span><LockKeyhole size={16} className="coral"/> No Signup Required</span></div>
     </div>
     <div className="hero-art" aria-label="Illustration of USToolkit running on a laptop">
      <div className="orbit orbit-one"/><div className="orbit orbit-two"/>
@@ -53,14 +53,12 @@ export default function Home(){
    <div className="feature-card trending-card"><div className="feature-heading"><h3><Flame size={20} fill="#ff9e22"/> Trending Tools</h3><a href="#all-tools">View All <ArrowRight size={14}/></a></div>
     {popular.map((t,i)=>{const Icon=t.icon;return <Link href={`/tools/${t.slug}`} className="trend-item" key={t.slug}><span className={`trend-number n${i+1}`}>{i+1}</span><span className="trend-icon"><Icon size={21}/></span><b>{t.name}</b><em className={i===0?"popular-label":"free-label"}>{i===0?"Popular":"Free"}</em><ChevronRight size={19} className="trend-chevron"/></Link>})}
    </div>
-   <div className="premium-banner"><div className="premium-copy"><div className="premium-title"><Crown size={28} fill="currentColor"/> Go Premium, Unlock More!</div><p>Get advanced features, remove ads,<br/> and enjoy a faster experience.</p><Link href="/pricing" className="premium-button">View Premium Plans <ArrowRight size={17}/></Link></div><div className="premium-perks"><span><CheckCircle2/> No Ads</span><span><CheckCircle2/> Batch Processing</span><span><CheckCircle2/> Advanced Features</span><span><CheckCircle2/> Priority Support</span></div><div className="crown-art"><Crown size={100} strokeWidth={1.25}/></div></div>
-   <div className="feature-card trusted-card"><div className="trust-shield"><ShieldCheck size={29}/></div><h3>Trusted By Millions</h3><p>Join millions of users worldwide</p><div className="brand-cloud"><b>Google</b><b>▦ Microsoft</b><b>∞ Meta</b><b>⌂ Zillow</b><b>airbnb</b><b>stripe</b></div></div>
+   <div className="premium-banner"><div className="premium-copy"><div className="premium-title"><Crown size={28} fill="currentColor"/> Planned Pro Features</div><p>Explore upcoming workflow improvements<br/>and expanded tool options.</p><Link href="/pricing" className="premium-button">See What’s Planned <ArrowRight size={17}/></Link></div><div className="premium-perks"><span><CheckCircle2/> Batch Processing</span><span><CheckCircle2/> Custom Inbox Options</span><span><CheckCircle2/> Expanded Workflows</span><span><CheckCircle2/> Priority Support</span></div><div className="crown-art"><Crown size={100} strokeWidth={1.25}/></div></div>
   </section>
   <section className="container all-tools-section" id="all-tools"><div className="section-title-row"><div><h2><i/>All Online Tools</h2><p className="section-subtitle">Simple, useful tools for your everyday digital workflow.</p></div><span className="tools-count">{shown.length} tools available</span></div>
    <div className="filter-row">{["All","Writing","Email","PDF","Image","Developer","SEO","Productivity","Calculators","Security"].map(x=><button key={x} className={`filter-chip ${c===x?"selected":""}`} onClick={()=>setC(x)}>{x}</button>)}</div>
    <div className="tool-grid">{shown.map(t=>{const Icon=t.icon;return <Link className="tool-card" href={`/tools/${t.slug}`} key={t.slug}><div className="tool-icon"><Icon size={22}/></div><h3>{t.name}</h3><p>{t.description}</p><div className="card-bottom">{t.tag} <ArrowUpRight size={14}/></div></Link>})}</div>{shown.length===0&&<div className="empty-state">No tools found. Try another search.</div>}
   </section>
   <section className="container trust-strip"><div><Globe2 size={23}/><b>Made for your workflow</b><span>Useful tools, accessible anywhere.</span></div><div><ShieldCheck size={23}/><b>Privacy conscious</b><span>Browser-based processing where practical.</span></div><div><Zap size={23}/><b>Fast & simple</b><span>Get things done without extra software.</span></div></section>
-  <div className="container ad-area"><div className="ad-slot">ADVERTISEMENT · Ad placement</div></div>
  </main>
 }

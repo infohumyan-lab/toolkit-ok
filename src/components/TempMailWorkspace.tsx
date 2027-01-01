@@ -266,7 +266,6 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
         </div>
       )}
       <p className="temp-mail-status" role="status">{status}</p>
-      <div className="ad-slot">ADVERTISEMENT PLACEHOLDER · Add approved AdSense code only after approval</div>
     </section>
   );
 }

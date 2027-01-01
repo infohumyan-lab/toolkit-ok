@@ -162,7 +162,7 @@ export default function PdfSplitWorkspace({ tool }: { tool: ToolItem }) {
         </div>
         <div className="pdf-split-highlights">
           <div><ArrowDown size={19} /><b>Easy<br />Extract</b></div>
-          <div><ShieldCheck size={20} /><b>100% Secure</b></div>
+          <div><ShieldCheck size={20} /><b>Files Stay Local</b></div>
           <div><Check size={20} /><b>High Quality</b></div>
         </div>
       </div>

@@ -1,0 +1,45 @@
+.feature-row{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.editorial-index{padding-top:44px;padding-bottom:56px}
+.editorial-index>h1{max-width:780px;margin:12px 0;font:700 clamp(34px,5vw,48px) 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.editorial-index-intro{max-width:720px;margin:0;color:#b5c4e3;line-height:1.75}
+.editorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:28px}
+.editorial-card{display:flex;min-width:0;flex-direction:column;padding:20px;border:1px solid rgba(132,166,255,.24);border-radius:17px;background:linear-gradient(135deg,rgba(37,59,119,.55),rgba(13,31,75,.75));box-shadow:inset 0 1px rgba(255,255,255,.07)}
+.editorial-card-meta,.editorial-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#aebddd;font-size:11px}
+.editorial-card-meta span,.editorial-meta span{display:inline-flex;align-items:center;gap:5px}
+.editorial-card-meta span:first-child,.editorial-meta span:first-child{color:#bba7ff;font-weight:800}
+.editorial-card h2{margin:13px 0 7px;font:700 18px 'Space Grotesk',sans-serif;line-height:1.35}
+.editorial-card h2 a:hover,.editorial-card-links a:hover,.editorial-back:hover{color:#c5aaff}
+.editorial-card>p{margin:0;color:#b5c4e3;font-size:13px;line-height:1.65}
+.editorial-card-links{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+.editorial-card-links a{display:inline-flex;align-items:center;gap:5px;color:#c4adff;font-size:11px;font-weight:800}
+.editorial-card-links a:last-child{color:#a9dfff}
+.editorial-article{max-width:880px;margin:25px auto 55px;padding:clamp(22px,5vw,48px);border:1px solid rgba(132,166,255,.27);border-radius:24px;background:linear-gradient(145deg,rgba(28,49,107,.78),rgba(8,22,59,.9));box-shadow:0 18px 55px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.07)}
+.editorial-back{display:inline-flex;align-items:center;gap:7px;margin-bottom:23px;color:#c4adff;font-size:13px;font-weight:700}
+.editorial-article h1{margin:12px 0 15px;font:700 clamp(32px,5vw,48px) 'Space Grotesk',sans-serif;line-height:1.14;letter-spacing:-.04em}
+.editorial-introduction{margin:0;color:#d4def3;font-size:17px;line-height:1.8}
+.editorial-tool-link{display:inline-flex;align-items:center;gap:8px;margin:22px 0 8px;padding:11px 15px;border:1px solid rgba(174,146,255,.45);border-radius:11px;background:linear-gradient(110deg,#7138d9,#1d6fc9);color:#fff;font-size:13px;font-weight:800}
+.editorial-section{margin-top:28px}
+.editorial-section h2,.editorial-steps h2{margin:0 0 9px;font:700 22px 'Space Grotesk',sans-serif}
+.editorial-section p{margin:0;color:#c0cde7;font-size:15px;line-height:1.85}
+.editorial-steps{margin-top:29px;padding:20px;border:1px solid rgba(132,166,255,.22);border-radius:15px;background:rgba(4,15,46,.4)}
+.editorial-steps ol{margin:10px 0 0;padding-left:22px;color:#c0cde7;line-height:1.9}
+.editorial-takeaway{margin-top:20px;padding:17px 19px;border-left:3px solid #4ed5ff;border-radius:0 12px 12px 0;background:rgba(23,110,164,.14)}
+.editorial-takeaway strong{color:#9ee9ff;font-size:13px}
+.editorial-takeaway p{margin:5px 0 0;color:#d2eaff;line-height:1.7}
+.editorial-disclaimer{margin:20px 0 0;color:#91a2c5;font-size:11px;line-height:1.7}
+.policy-page h2{margin-top:28px;font:700 20px 'Space Grotesk',sans-serif}
+.policy-page>p{line-height:1.8}
+.pricing-heading{text-align:center;padding:35px 0 8px}
+.pricing-heading h1{margin:14px 0;font:700 clamp(34px,5vw,46px) 'Space Grotesk',sans-serif}
+.pricing-heading>p{max-width:620px;margin:0 auto}
+.pricing-grid{max-width:850px;margin:20px auto}
+.pricing-card{margin:0;padding:26px}
+.pricing-card h2{margin:12px 0 2px;font:700 24px 'Space Grotesk',sans-serif}
+.pricing-amount{font-size:40px;font-weight:800}
+.pricing-amount span{margin-left:7px;color:#9eabc5;font-size:13px;font-weight:500}
+.pricing-card ul{padding-left:20px;line-height:2}
+.pricing-pro-card{border-color:rgba(167,139,250,.55)}
+.pricing-note{max-width:850px;margin:20px auto 45px;padding:14px 16px;border:1px solid rgba(132,166,255,.24);border-radius:12px;color:#c0cde7;font-size:13px;line-height:1.7}
+@media(max-width:1050px){.editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
+@media(max-width:800px){.feature-row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
+@media(max-width:600px){.editorial-grid{grid-template-columns:1fr}.editorial-index{padding-top:30px}.editorial-card{padding:17px}.editorial-article{margin-top:15px}.editorial-introduction{font-size:15px}.editorial-section h2,.editorial-steps h2{font-size:19px}.editorial-section p{font-size:14px}.pricing-grid{grid-template-columns:1fr}.pricing-heading{padding-top:20px}.feature-row{grid-template-columns:1fr}}

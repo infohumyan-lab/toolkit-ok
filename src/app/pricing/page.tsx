@@ -1,1 +1,49 @@
-export default function Pricing(){return <main className="container section"><div style={{textAlign:"center",padding:"35px 0"}}><div className="eyebrow">SIMPLE PRICING</div><h1 style={{fontFamily:"Space Grotesk",fontSize:46}}>Free to start. <span className="gradient-text">More with Pro.</span></h1><p className="muted">Use core tools for free. Upgrade only when premium workflows are ready.</p></div><div className="two-col" style={{maxWidth:780,margin:"20px auto"}}><section className="glass tool-panel" style={{margin:0}}><h2>Free</h2><div style={{fontSize:42,fontWeight:800}}>$0</div><p className="muted">For everyday tasks</p><ul className="muted" style={{lineHeight:2.2}}><li>Core browser tools</li><li>Standard disposable inboxes</li><li>Ad-supported experience</li></ul><a className="btn secondary" href="/tools/temporary-email">Use Temp Mail free</a></section><section className="glass tool-panel" style={{margin:0,borderColor:"rgba(167,139,250,.55)"}}><div className="eyebrow">PLANNED PLAN</div><h2>Pro</h2><div style={{fontSize:42,fontWeight:800}}>$5.99<span style={{fontSize:14,color:"#9eabc5"}}>/month</span></div><p className="muted">Proposed price, not currently purchasable</p><ul className="muted" style={{lineHeight:2.2}}><li>Ad-free experience</li><li>Custom Temp Mail email names</li><li>Premium domains and own-domain setup</li><li>Longer inbox lifetime and multiple inboxes</li></ul><button className="btn" disabled>Coming soon</button></section></div><p className="notice" style={{maxWidth:780,margin:"20px auto"}}>Checkout and subscription billing are not connected in this source package. Do not advertise Pro as available until payment, account access, cancellation and refund workflows are implemented and tested.</p></main>}
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Pricing",
+  description: "Current free access and proposed USToolkit Pro features.",
+};
+
+export default function Pricing() {
+  return (
+    <main className="container section">
+      <div className="pricing-heading">
+        <div className="eyebrow">SIMPLE PRICING</div>
+        <h1>Free to use. More features planned.</h1>
+        <p className="muted">
+          The tools listed as available are free to use. A paid plan is not
+          currently offered.
+        </p>
+      </div>
+      <div className="two-col pricing-grid">
+        <section className="glass tool-panel pricing-card">
+          <h2>Free tools</h2>
+          <div className="pricing-amount">$0</div>
+          <p className="muted">Available now</p>
+          <ul className="muted">
+            <li>Included writing, PDF, image and developer tools</li>
+            <li>Browser-based processing where supported</li>
+            <li>No account required for the listed tools</li>
+          </ul>
+        </section>
+        <section className="glass tool-panel pricing-card pricing-pro-card">
+          <div className="eyebrow">PLANNED · NOT AVAILABLE</div>
+          <h2>Pro</h2>
+          <div className="pricing-amount">$5.99<span>/month proposed</span></div>
+          <p className="muted">The price and features are not final.</p>
+          <ul className="muted">
+            <li>Batch processing workflows</li>
+            <li>Expanded temporary inbox options</li>
+            <li>Additional customization features</li>
+          </ul>
+          <button className="btn" disabled>Not available yet</button>
+        </section>
+      </div>
+      <p className="pricing-note">
+        Checkout, subscription management and billing are not connected.
+        No paid plan is currently available on USToolkit.
+      </p>
+    </main>
+  );
+}

@@ -1,2 +1,51 @@
-const posts=[["How to Compress Images for Faster Websites","Learn image formats, dimensions and compression basics."],["What Is a JSON Formatter?","Understand JSON syntax and how formatting helps developers."],["How to Create a QR Code","A practical guide to making QR codes for links and text."],["PDF Merge vs. PDF Split","Choose the right PDF workflow for common document tasks."],["Why Website Meta Tags Matter","A beginner-friendly overview of titles and descriptions."]];
-export default function Blog(){return <main className="container section"><div className="eyebrow">LEARN & IMPROVE</div><h1 style={{fontFamily:"Space Grotesk",fontSize:42}}>Guides & Tutorials</h1><p className="muted">Helpful guides for using online tools and completing everyday digital tasks.</p><div className="tool-grid" style={{marginTop:25}}>{posts.map(([title,desc])=><article className="glass tool-card" key={title}><div className="tool-icon">✦</div><h3>{title}</h3><p>{desc}</p><div className="card-bottom">Guide outline · Full article to be authored</div></article>)}</div><p className="notice" style={{marginTop:25}}>These are editorial topic placeholders, not complete published articles. Write original, accurate, helpful articles before applying for AdSense.</p></main>}
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Clock3 } from "lucide-react";
+import { articles } from "@/data/blog";
+import { tools } from "@/data/tools";
+
+export const metadata: Metadata = {
+  title: "Guides & Tutorials",
+  description:
+    "Practical, original guides for using USToolkit writing, PDF, image, developer, SEO, email and productivity tools.",
+};
+
+export default function Blog() {
+  return (
+    <main className="container section editorial-index">
+      <div className="eyebrow">LEARN & IMPROVE</div>
+      <h1>Guides for everyday digital tools</h1>
+      <p className="editorial-index-intro">
+        Step-by-step advice, practical examples and important limitations for
+        getting useful results from the tools on USToolkit.
+      </p>
+      <div className="editorial-grid">
+        {articles.map((article) => {
+          const tool = tools.find((item) => item.slug === article.toolSlug);
+          const wordCount = [
+            article.introduction,
+            ...article.sections.map((section) => section.body),
+            ...article.steps,
+            article.takeaway,
+          ].join(" ").split(/\s+/).length;
+          const readingTime = Math.max(1, Math.ceil(wordCount / 200));
+
+          return (
+            <article className="editorial-card" key={article.slug}>
+              <div className="editorial-card-meta">
+                <span>{article.category}</span>
+                <span><Clock3 size={13} /> {readingTime} min read</span>
+              </div>
+              <h2><Link href={`/blog/${article.slug}`}>{article.title}</Link></h2>
+              <p>{article.excerpt}</p>
+              <div className="editorial-card-links">
+                <Link href={`/blog/${article.slug}`}>Read guide <ArrowRight size={15} /></Link>
+                {tool && <Link href={`/tools/${tool.slug}`}>Open {tool.name}</Link>}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </main>
+  );
+}
