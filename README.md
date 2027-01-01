@@ -60,7 +60,7 @@ Connect a GitHub repository to Cloudflare Workers or use Wrangler. Add the custo
 - Blog page currently lists article ideas only. Write original full articles before launch and before applying for AdSense.
 - Pro pricing page is informational only: checkout, authentication, entitlements, cancellation and refunds are not implemented.\n- Ad areas are placeholders. Add actual AdSense code and publisher/ad-unit IDs only after approval; no ad earnings or approval are guaranteed.
 - PDF Split extracts the page or range entered by the user.
-- Image cropper makes a centered square crop. The image compressor exports JPEG, so transparent backgrounds are not preserved.
+- Image tools show a processed preview before download. The cropper supports common aspect ratios and transparent rounded corners; compression and resizing export JPEG, so transparent backgrounds are not preserved.
 - Base64 and URL tools support both encoding and decoding.
 - Email Template Writer is a template generator, not an AI writer. AI Humanizer/Grammar/Paraphraser require a secured server-side AI provider and are not included as fake/demo tools.
 - Test all tools with real files and different browsers/devices before public launch.
