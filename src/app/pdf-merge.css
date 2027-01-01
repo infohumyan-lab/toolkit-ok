@@ -1,0 +1,22 @@
+.pdf-merge-workspace{max-width:1420px;margin:25px auto 42px}
+.pdf-merge-file-list{display:flex;flex-direction:column;gap:7px;max-height:168px;overflow:auto}
+.pdf-merge-file{min-width:0;min-height:51px;display:flex;align-items:center;gap:9px;padding:6px 9px;border:1px solid rgba(112,138,255,.4);border-radius:12px;background:rgba(4,13,51,.62)}
+.pdf-merge-file .pdf-split-file-icon{width:32px;height:38px;flex-basis:32px}
+.pdf-merge-file .pdf-split-file-details strong{font-size:11px}
+.pdf-merge-file-controls{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.pdf-merge-file-controls button{width:25px;height:25px;display:grid;place-items:center;padding:0;border:0;border-radius:7px;background:rgba(129,157,255,.12);color:#dce6ff}
+.pdf-merge-file-controls button:disabled{opacity:.35;cursor:not-allowed}
+.pdf-merge-file-controls button.pdf-split-remove{width:24px;height:24px;border-radius:50%;background:#ff3152;color:#fff}
+.pdf-split-list-heading>span small{color:#b5c4e3;font-size:10px;font-weight:500;white-space:nowrap}
+.pdf-merge-zoom{display:flex;align-items:center;gap:7px;padding:4px 8px;border-radius:9px;background:rgba(255,255,255,.08)}
+.pdf-merge-zoom button,.pdf-split-viewer-toolbar>span button{display:grid;place-items:center;padding:0;border:0;background:transparent;color:#f4f6ff}
+.pdf-merge-zoom button:disabled,.pdf-split-viewer-toolbar>span button:disabled{opacity:.35;cursor:not-allowed}
+.pdf-split-viewer-toolbar>span button{width:22px;height:24px}
+.pdf-merge-preview-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;color:#b5c4e3;font-size:9px}
+.pdf-merge-preview-actions>span,.pdf-merge-preview-actions>div{display:flex;align-items:center;gap:7px;min-width:0}
+.pdf-merge-preview-actions>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdf-merge-preview-actions>span svg{flex:0 0 auto;color:#7edfb8}
+.pdf-merge-preview-actions .pdf-split-download{width:auto;margin:0;padding:9px 12px;font-size:11px}
+.pdf-merge-print{display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid rgba(164,184,255,.28);border-radius:10px;background:rgba(255,255,255,.08);color:#eef3ff;font-size:11px;font-weight:700}
+@media(max-width:760px){.pdf-merge-workspace{margin-top:20px}.pdf-merge-preview-actions{align-items:flex-start;flex-direction:column}.pdf-merge-preview-actions>div{width:100%}.pdf-merge-preview-actions .pdf-split-download{flex:1;justify-content:center}}
+@media(max-width:420px){.pdf-merge-file{gap:6px;padding-inline:6px}.pdf-merge-file-controls{gap:2px}.pdf-merge-file-controls button{width:22px;height:23px}.pdf-merge-file-controls button.pdf-split-remove{width:22px;height:22px}.pdf-split-list-heading>span{gap:5px}.pdf-split-list-heading>span small{font-size:9px}.pdf-merge-preview-actions>div{gap:5px}}

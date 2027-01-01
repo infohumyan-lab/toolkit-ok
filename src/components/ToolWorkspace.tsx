@@ -5,6 +5,8 @@ import EmailTemplateWorkspace from "@/components/EmailTemplateWorkspace";
 import ImageToolWorkspace from "@/components/ImageToolWorkspace";
 import ToolWorkspaceCore from "@/components/ToolWorkspaceCore";
 import TempMailWorkspace from "@/components/TempMailWorkspace";
+import PdfSplitWorkspace from "@/components/PdfSplitWorkspace";
+import PdfMergeWorkspace from "@/components/PdfMergeWorkspace";
 
 type ToolItem = Pick<ToolDefinition, "name" | "description" | "category" | "mode">;
 
@@ -17,6 +19,14 @@ export default function ToolWorkspace({ tool }: { tool: ToolItem }) {
 
   if (tool.mode === "tempmail") {
     return <TempMailWorkspace tool={tool} />;
+  }
+
+  if (tool.mode === "pdfsplit") {
+    return <PdfSplitWorkspace tool={tool} />;
+  }
+
+  if (tool.mode === "pdfmerge") {
+    return <PdfMergeWorkspace tool={tool} />;
   }
 
   if (imageModes.has(tool.mode)) {
