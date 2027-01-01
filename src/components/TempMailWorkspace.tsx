@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { Copy, Crown, Inbox, RefreshCw, Trash2, MailOpen } from "lucide-react";
 import type { ToolItem as ToolDefinition } from "@/data/tools";
 
@@ -19,6 +18,12 @@ const API = "https://api.internal.temp-mail.io/api/v3";
 export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
   const [address, setAddress] = useState("");
   const [token, setToken] = useState("");
+  const [proUnlocked, setProUnlocked] = useState(true);
+  const [customName, setCustomName] = useState("");
+  const [domainMode, setDomainMode] = useState<"premium" | "own">("premium");
+  const [premiumDomain, setPremiumDomain] = useState("tanpony.com");
+  const [ownDomain, setOwnDomain] = useState("");
+  const [inboxes, setInboxes] = useState<string[]>([]);
   const [messages, setMessages] = useState<MailMessage[]>([]);
   const [selected, setSelected] = useState<MailMessage | null>(null);
   const [status, setStatus] = useState("Create an address to start.");
@@ -78,8 +83,12 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
       if (!response.ok) throw new Error("Mailbox creation failed");
       const mailbox = await response.json() as { email?: string; token?: string };
       if (!mailbox.email || !mailbox.token) throw new Error("Mailbox response was incomplete");
-      setAddress(mailbox.email);
+      const generatedEmail = mailbox.email;
+      setAddress(generatedEmail);
       setToken(mailbox.token);
+      if (proUnlocked) {
+        setInboxes(previous => previous.includes(generatedEmail) ? previous : [...previous, generatedEmail].slice(-5));
+      }
       setStatus("Address created. Waiting for incoming mail.");
       await refreshInbox(mailbox.email, mailbox.token);
     } catch {
@@ -87,7 +96,7 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
     } finally {
       setLoading(false);
     }
-  }, [refreshInbox]);
+  }, [refreshInbox, proUnlocked]);
 
   useEffect(() => {
     if (!address || !token) return;
@@ -135,7 +144,7 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
           <p>Generate inboxes, refresh and read incoming mail.</p>
         </div>
         <div className="temp-mail-tier premium">
-          <span><Crown size={13}/> PRO · PLANNED</span>
+          <span><Crown size={13}/> PRO · {proUnlocked ? "DEMO UNLOCKED" : "PLANNED"}</span>
           <b>Custom Temp Mail address</b>
           <ul>
             <li>Choose a custom email name</li>
@@ -143,9 +152,66 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
             <li>Longer inbox lifetime and multiple inboxes</li>
             <li>Ad-free premium inbox</li>
           </ul>
-          <Link className="temp-mail-premium-link" href="/pricing">View Pro plans</Link>
+          {proUnlocked ? (
+            <button className="temp-mail-premium-link" type="button" onClick={() => setProUnlocked(false)}>Lock Pro demo</button>
+          ) : (
+            <button className="temp-mail-premium-link" type="button" onClick={() => setProUnlocked(true)}>Unlock for testing</button>
+          )}
         </div>
       </div>
+
+      {proUnlocked && (
+        <div className="temp-mail-pro-controls">
+          <div className="temp-mail-pro-heading">
+            <div>
+              <b>Premium Temp Mail demo</b>
+              <p>Test custom naming, domains and multiple inboxes.</p>
+            </div>
+            <span>{inboxes.length}/5 inboxes</span>
+          </div>
+          <div className="temp-mail-pro-fields">
+            <label>
+              <span>Email name</span>
+              <input
+                className="field"
+                value={customName}
+                onChange={event => setCustomName(event.target.value.toLowerCase().replace(/[^a-z0-9._-]/g,""))}
+                placeholder="yourname"
+                maxLength={40}
+              />
+            </label>
+            <label>
+              <span>Domain type</span>
+              <select className="field" value={domainMode} onChange={event => setDomainMode(event.target.value as "premium" | "own")}>
+                <option value="premium">USToolkit premium domain</option>
+                <option value="own">Own custom domain</option>
+              </select>
+            </label>
+            {domainMode === "premium" ? (
+              <label>
+                <span>Premium domain</span>
+                <select className="field" value={premiumDomain} onChange={event => setPremiumDomain(event.target.value)}>
+                  <option value="tanpony.com">tanpony.com</option>
+                  <option value="ustoolkit.com">ustoolkit.com</option>
+                </select>
+              </label>
+            ) : (
+              <label>
+                <span>Own domain</span>
+                <input className="field" value={ownDomain} onChange={event => setOwnDomain(event.target.value)} placeholder="mail.yourdomain.com"/>
+              </label>
+            )}
+          </div>
+          {customName && (
+            <p className="temp-mail-address-preview">
+              Preview address: <strong>{customName}@{domainMode === "premium" ? premiumDomain : (ownDomain || "your-domain.com")}</strong>
+            </p>
+          )}
+          <p className="temp-mail-pro-note">
+            Demo preview: custom addresses and own-domain routing are not connected to live mail delivery yet.
+          </p>
+        </div>
+      )}
 
       <div className="temp-mail-address">
         <div>
