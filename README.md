@@ -64,3 +64,11 @@ Connect a GitHub repository to Cloudflare Workers or use Wrangler. Add the custo
 - Base64 and URL tools support both encoding and decoding.
 - Email Template Writer is a template generator, not an AI writer. AI Humanizer/Grammar/Paraphraser require a secured server-side AI provider and are not included as fake/demo tools.
 - Test all tools with real files and different browsers/devices before public launch.
+
+## Audit patch notes (2027-01-01)
+- Corrected escaped whitespace/newline/word-boundary patterns in the shared tool workspace.
+- Added Base64 and URL decoding behavior for the existing Decode checkbox.
+- Made robots.txt sitemap origin use the entered website domain instead of a hard-coded sample.
+- Added clearer validation for percentage, date, PDF file-count, and image dimension inputs.
+- Note: Image Cropper still performs a centered square crop; it does not yet provide a draggable crop selector. Image output and PDF processing require browser runtime testing.
+- Verification: the production and OpenNext builds complete, and Wrangler deploy dry-run succeeds. End-to-end browser tests are still needed.
