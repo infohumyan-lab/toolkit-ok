@@ -6,7 +6,7 @@ A Next.js starter with 21 browser-side tools and a responsive glassmorphism inte
 1. Word Counter
 2. Case Converter
 3. Text Cleaner
-4. Email Template Writer (editable template; not AI generation)
+4. Email Template Writer (editable local templates; no AI or API)
 5. PDF Merger (merge selected PDFs)
 6. PDF Splitter (extract selected page or page range)
 7. Image Compressor
@@ -62,7 +62,7 @@ Connect a GitHub repository to Cloudflare Workers or use Wrangler. Add the custo
 - PDF Split extracts the page or range entered by the user.
 - Image tools show a processed preview before download. The cropper supports common aspect ratios and transparent rounded corners; compression and resizing export JPEG, so transparent backgrounds are not preserved.
 - Base64 and URL tools support both encoding and decoding.
-- Email Template Writer is a template generator, not an AI writer. AI Humanizer/Grammar/Paraphraser require a secured server-side AI provider and are not included as fake/demo tools.
+- Email Template Writer creates drafts locally from built-in templates; it does not call an AI service. AI Humanizer/Grammar/Paraphraser require a secured server-side AI provider and are not included as fake/demo tools.
 - Test all tools with real files and different browsers/devices before public launch.
 
 ## Audit patch notes (2027-01-01)
