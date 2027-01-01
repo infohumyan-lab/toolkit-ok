@@ -1,4 +1,6 @@
 .feature-row{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.brand-logo{display:block;width:clamp(148px,16vw,220px);height:auto;flex:0 1 auto;object-fit:contain}
+.footer-brand-block .brand-logo{width:190px}
 .editorial-index{padding-top:44px;padding-bottom:56px}
 .editorial-index>h1{max-width:780px;margin:12px 0;font:700 clamp(34px,5vw,48px) 'Space Grotesk',sans-serif;letter-spacing:-.04em}
 .editorial-index-intro{max-width:720px;margin:0;color:#b5c4e3;line-height:1.75}
@@ -42,4 +44,4 @@
 .pricing-note{max-width:850px;margin:20px auto 45px;padding:14px 16px;border:1px solid rgba(132,166,255,.24);border-radius:12px;color:#c0cde7;font-size:13px;line-height:1.7}
 @media(max-width:1050px){.editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
 @media(max-width:800px){.feature-row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
-@media(max-width:600px){.editorial-grid{grid-template-columns:1fr}.editorial-index{padding-top:30px}.editorial-card{padding:17px}.editorial-article{margin-top:15px}.editorial-introduction{font-size:15px}.editorial-section h2,.editorial-steps h2{font-size:19px}.editorial-section p{font-size:14px}.pricing-grid{grid-template-columns:1fr}.pricing-heading{padding-top:20px}.feature-row{grid-template-columns:1fr}}
+@media(max-width:600px){.brand-logo{width:145px}.footer-brand-block .brand-logo{width:170px}.editorial-grid{grid-template-columns:1fr}.editorial-index{padding-top:30px}.editorial-card{padding:17px}.editorial-article{margin-top:15px}.editorial-introduction{font-size:15px}.editorial-section h2,.editorial-steps h2{font-size:19px}.editorial-section p{font-size:14px}.pricing-grid{grid-template-columns:1fr}.pricing-heading{padding-top:20px}.feature-row{grid-template-columns:1fr}}
