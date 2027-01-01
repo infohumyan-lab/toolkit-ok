@@ -5,42 +5,63 @@ import { Copy, Inbox, RefreshCw, Trash2, MailOpen } from "lucide-react";
 import type { ToolItem as ToolDefinition } from "@/data/tools";
 
 type ToolItem = Pick<ToolDefinition, "name" | "description" | "category">;
-type MailSummary = { id: number; from: string; subject: string; date: string };
 type MailMessage = {
-  id: number;
+  id: string;
   from: string;
   subject: string;
   date: string;
-  textBody?: string;
-  htmlBody?: string[];
+  text: string;
 };
 
-const API = "https://www.1secmail.com/api/v1/";
-const FALLBACK_DOMAINS = ["1secmail.com", "1secmail.org", "1secmail.net"];
+const API = "https://api.internal.temp-mail.io/api/v3";
 
 export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
-  const [login, setLogin] = useState("");
-  const [domain, setDomain] = useState("");
-  const [messages, setMessages] = useState<MailSummary[]>([]);
+  const [address, setAddress] = useState("");
+  const [token, setToken] = useState("");
+  const [messages, setMessages] = useState<MailMessage[]>([]);
   const [selected, setSelected] = useState<MailMessage | null>(null);
   const [status, setStatus] = useState("Create an address to start.");
   const [loading, setLoading] = useState(false);
   const pollTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const address = login && domain ? `${login}@${domain}` : "";
+  const normalizeMessages = (data: unknown): MailMessage[] => {
+    const source = typeof data === "object" && data !== null
+      ? ((data as { value?: unknown }).value ?? data)
+      : data;
+    if (!Array.isArray(source)) return [];
 
-  const refreshInbox = useCallback(async (name = login, host = domain) => {
-    if (!name || !host) return;
+    return source.map((item: Record<string, unknown>, index) => {
+      const from = item.from as { address?: string; name?: string } | string | undefined;
+      const body = item.body_text ?? item.text ?? item.body ?? "";
+      return {
+        id: String(item.id ?? item._id ?? item.message_id ?? index),
+        from: typeof from === "string"
+          ? from
+          : from?.name && from?.address
+            ? `${from.name} <${from.address}>`
+            : from?.address ?? "",
+        subject: String(item.subject ?? "(No subject)"),
+        date: String(item.created_at ?? item.date ?? item.received_at ?? ""),
+        text: typeof body === "string" ? body : "",
+      };
+    });
+  };
+
+  const refreshInbox = useCallback(async (email = address, mailboxToken = token) => {
+    if (!email || !mailboxToken) return;
     try {
-      const response = await fetch(`${API}?action=getMessages&login=${encodeURIComponent(name)}&domain=${encodeURIComponent(host)}`, { cache: "no-store" });
+      const response = await fetch(`${API}/email/${encodeURIComponent(email)}/messages`, {
+        cache: "no-store",
+        headers: { Authorization: `Bearer ${mailboxToken}` },
+      });
       if (!response.ok) throw new Error("Inbox request failed");
-      const inbox = await response.json() as MailSummary[];
-      setMessages(Array.isArray(inbox) ? inbox : []);
-      setStatus(Array.isArray(inbox) && inbox.length ? `${inbox.length} message${inbox.length === 1 ? "" : "s"} received` : "Inbox is empty");
+      const inbox = normalizeMessages(await response.json());
+      setMessages(inbox);
+      setStatus(inbox.length ? `${inbox.length} message${inbox.length === 1 ? "" : "s"} received` : "Inbox is empty");
     } catch {
       setStatus("Could not refresh. The temporary mail service may be temporarily unavailable.");
     }
-  }, [login, domain]);
+  }, [address, token]);
 
   const createMailbox = useCallback(async () => {
     setLoading(true);
@@ -48,22 +69,18 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
     setMessages([]);
     setStatus("Creating a temporary address...");
     try {
-      let domains = FALLBACK_DOMAINS;
-      try {
-        const response = await fetch(`${API}?action=getDomainList`, { cache: "no-store" });
-        if (response.ok) {
-          const data = await response.json();
-          if (Array.isArray(data) && data.length) domains = data;
-        }
-      } catch {}
-      const bytes = new Uint32Array(5);
-      crypto.getRandomValues(bytes);
-      const name = `ust${Array.from(bytes, value => value.toString(36)).join("").slice(0, 10)}`;
-      const host = domains[Math.floor(Math.random() * domains.length)];
-      setLogin(name);
-      setDomain(host);
+      const response = await fetch(`${API}/email/new`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ min_name_length: 10, max_name_length: 10 }),
+      });
+      if (!response.ok) throw new Error("Mailbox creation failed");
+      const mailbox = await response.json() as { email?: string; token?: string };
+      if (!mailbox.email || !mailbox.token) throw new Error("Mailbox response was incomplete");
+      setAddress(mailbox.email);
+      setToken(mailbox.token);
       setStatus("Address created. Waiting for incoming mail.");
-      await refreshInbox(name, host);
+      await refreshInbox(mailbox.email, mailbox.token);
     } catch {
       setStatus("Could not create an address. Please try again.");
     } finally {
@@ -72,13 +89,13 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
   }, [refreshInbox]);
 
   useEffect(() => {
-    if (!login || !domain) return;
+    if (!address || !token) return;
     if (pollTimer.current) clearInterval(pollTimer.current);
     pollTimer.current = setInterval(() => void refreshInbox(), 15000);
     return () => {
       if (pollTimer.current) clearInterval(pollTimer.current);
     };
-  }, [login, domain, refreshInbox]);
+  }, [address, token, refreshInbox]);
 
   const copyAddress = async () => {
     try {
@@ -89,29 +106,9 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
     }
   };
 
-  const openMessage = async (message: MailSummary) => {
-    if (!login || !domain) return;
-    setLoading(true);
-    setStatus("Opening message...");
-    try {
-      const response = await fetch(`${API}?action=readMessage&login=${encodeURIComponent(login)}&domain=${encodeURIComponent(domain)}&id=${message.id}`, { cache: "no-store" });
-      if (!response.ok) throw new Error("Message request failed");
-      setSelected(await response.json() as MailMessage);
-      setStatus("Message loaded.");
-    } catch {
-      setStatus("Could not open this message.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const deleteMailbox = async () => {
-    if (!login || !domain) return;
-    try {
-      await fetch(`${API}?action=deleteMailbox&login=${encodeURIComponent(login)}&domain=${encodeURIComponent(domain)}`, { cache: "no-store" });
-    } catch {}
-    setLogin("");
-    setDomain("");
+  const deleteMailbox = () => {
+    setAddress("");
+    setToken("");
     setMessages([]);
     setSelected(null);
     setStatus("Mailbox deleted.");
@@ -138,7 +135,7 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
         {address && (
           <div className="temp-mail-actions">
             <button className="icon-button" type="button" onClick={() => void copyAddress()} aria-label="Copy email address"><Copy size={17}/></button>
-            <button className="icon-button danger" type="button" onClick={() => void deleteMailbox()} aria-label="Delete mailbox"><Trash2 size={17}/></button>
+            <button className="icon-button danger" type="button" onClick={deleteMailbox} aria-label="Delete mailbox"><Trash2 size={17}/></button>
           </div>
         )}
       </div>
@@ -160,8 +157,8 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
               <button type="button" onClick={() => void refreshInbox()}><RefreshCw size={13}/> Refresh</button>
             </div>
             {messages.length ? messages.map(message => (
-              <button className={`temp-mail-message ${selected?.id === message.id ? "selected" : ""}`} type="button" key={message.id} onClick={() => void openMessage(message)}>
-                <strong>{message.subject || "(No subject)"}</strong>
+              <button className={`temp-mail-message ${selected?.id === message.id ? "selected" : ""}`} type="button" key={message.id} onClick={() => setSelected(message)}>
+                <strong>{message.subject}</strong>
                 <span>{message.from}</span>
                 <small>{message.date}</small>
               </button>
@@ -172,9 +169,9 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
           <div className="temp-mail-reader">
             {selected ? (
               <>
-                <h2>{selected.subject || "(No subject)"}</h2>
+                <h2>{selected.subject}</h2>
                 <p className="temp-mail-meta">From: {selected.from}<br/>Date: {selected.date}</p>
-                <div className="temp-mail-body">{selected.textBody || "This message has no plain-text content."}</div>
+                <div className="temp-mail-body">{selected.text || "This message has no plain-text content."}</div>
               </>
             ) : (
               <div className="temp-mail-empty compact"><MailOpen size={28}/><p>Select a message to read it.</p></div>
