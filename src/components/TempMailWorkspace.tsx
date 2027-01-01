@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Copy, Inbox, RefreshCw, Trash2, MailOpen } from "lucide-react";
+import Link from "next/link";
+import { Copy, Crown, Inbox, RefreshCw, Trash2, MailOpen } from "lucide-react";
 import type { ToolItem as ToolDefinition } from "@/data/tools";
 
 type ToolItem = Pick<ToolDefinition, "name" | "description" | "category">;
@@ -125,6 +126,25 @@ export default function TempMailWorkspace({ tool }: { tool: ToolItem }) {
         <button className="btn secondary" type="button" onClick={() => void createMailbox()} disabled={loading}>
           <RefreshCw size={15} className={loading ? "spin" : ""}/> New address
         </button>
+      </div>
+
+      <div className="temp-mail-tier-grid">
+        <div className="temp-mail-tier active">
+          <span>FREE</span>
+          <b>Random disposable address</b>
+          <p>Generate inboxes, refresh and read incoming mail.</p>
+        </div>
+        <div className="temp-mail-tier premium">
+          <span><Crown size={13}/> PRO · PLANNED</span>
+          <b>Custom Temp Mail address</b>
+          <ul>
+            <li>Choose a custom email name</li>
+            <li>Use a premium or own custom domain</li>
+            <li>Longer inbox lifetime and multiple inboxes</li>
+            <li>Ad-free premium inbox</li>
+          </ul>
+          <Link className="temp-mail-premium-link" href="/pricing">View Pro plans</Link>
+        </div>
       </div>
 
       <div className="temp-mail-address">
