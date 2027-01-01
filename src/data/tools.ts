@@ -1,10 +1,11 @@
-import { FileText, Image, Code2, QrCode, CaseSensitive, LockKeyhole, FilePlus2, Scissors, FileImage, Maximize, Crop, FileType, Braces, Binary, Link2, Code, Search, Bot, CalendarDays, Calculator, Clock3, Percent, Mail, type LucideIcon } from "lucide-react";
+import { FileText, Image, Code2, QrCode, CaseSensitive, LockKeyhole, FilePlus2, Scissors, FileImage, Maximize, Crop, FileType, Braces, Binary, Link2, Code, Search, Bot, CalendarDays, Calculator, Clock3, Percent, Mail, Mailbox, type LucideIcon } from "lucide-react";
 export type ToolItem={slug:string;name:string;description:string;category:string;icon:LucideIcon;tag:string;mode:string};
 export const tools:ToolItem[]=[
 {slug:"word-counter",name:"Word Counter",description:"Count words, characters, sentences and estimate reading time.",category:"Writing",icon:FileText,tag:"Popular",mode:"text"},
 {slug:"case-converter",name:"Case Converter",description:"Convert text to uppercase, lowercase, title or sentence case.",category:"Writing",icon:CaseSensitive,tag:"Free",mode:"case"},
 {slug:"text-cleaner",name:"Text Cleaner",description:"Remove extra spaces, blank lines and duplicate lines.",category:"Writing",icon:FileText,tag:"Free",mode:"clean"},
 {slug:"email-template-writer",name:"Email Template Writer",description:"Create polished emails from built-in templates, with no AI or account needed.",category:"Writing",icon:Mail,tag:"Free",mode:"email"},
+{slug:"temporary-email",name:"Temporary Email",description:"Create a disposable inbox and receive verification emails without using your personal address.",category:"Email",icon:Mailbox,tag:"Popular",mode:"tempmail"},
 {slug:"pdf-merge",name:"PDF Merger",description:"Combine multiple PDF files into one PDF in your browser.",category:"PDF",icon:FilePlus2,tag:"Popular",mode:"pdfmerge"},
 {slug:"pdf-split",name:"PDF Splitter",description:"Extract a page range from a PDF into a new file.",category:"PDF",icon:Scissors,tag:"Free",mode:"pdfsplit"},
 {slug:"image-compressor",name:"Image Compressor",description:"Compress an image in your browser and download a smaller copy.",category:"Image",icon:Image,tag:"Popular",mode:"compress"},

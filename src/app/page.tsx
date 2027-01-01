@@ -15,7 +15,7 @@ const categories=[
  {name:"QR Tools",sub:"Generate QR codes",filter:"Productivity",icon:QrCode,color:"cyan"},
  {name:"Productivity Tools",sub:"Work smarter",filter:"Productivity",icon:CalendarDays,color:"blue"},
  {name:"Design Tools",sub:"Create beautiful designs",filter:"Image",icon:Palette,color:"lime"},
- {name:"Email Tools",sub:"Manage your emails",filter:"Writing",icon:Mail,color:"pink"},
+ {name:"Email Tools",sub:"Manage your emails",filter:"Email",icon:Mail,color:"pink"},
  {name:"Date & Time",sub:"Time utilities",filter:"Calculators",icon:CalendarDays,color:"violet"},
 ];
 const trending=["image-compressor","word-counter","json-formatter"];
@@ -57,7 +57,7 @@ export default function Home(){
    <div className="feature-card trusted-card"><div className="trust-shield"><ShieldCheck size={29}/></div><h3>Trusted By Millions</h3><p>Join millions of users worldwide</p><div className="brand-cloud"><b>Google</b><b>▦ Microsoft</b><b>∞ Meta</b><b>⌂ Zillow</b><b>airbnb</b><b>stripe</b></div></div>
   </section>
   <section className="container all-tools-section" id="all-tools"><div className="section-title-row"><div><h2><i/>All Online Tools</h2><p className="section-subtitle">Simple, useful tools for your everyday digital workflow.</p></div><span className="tools-count">{shown.length} tools available</span></div>
-   <div className="filter-row">{["All","Writing","PDF","Image","Developer","SEO","Productivity","Calculators","Security"].map(x=><button key={x} className={`filter-chip ${c===x?"selected":""}`} onClick={()=>setC(x)}>{x}</button>)}</div>
+   <div className="filter-row">{["All","Writing","Email","PDF","Image","Developer","SEO","Productivity","Calculators","Security"].map(x=><button key={x} className={`filter-chip ${c===x?"selected":""}`} onClick={()=>setC(x)}>{x}</button>)}</div>
    <div className="tool-grid">{shown.map(t=>{const Icon=t.icon;return <Link className="tool-card" href={`/tools/${t.slug}`} key={t.slug}><div className="tool-icon"><Icon size={22}/></div><h3>{t.name}</h3><p>{t.description}</p><div className="card-bottom">{t.tag} <ArrowUpRight size={14}/></div></Link>})}</div>{shown.length===0&&<div className="empty-state">No tools found. Try another search.</div>}
   </section>
   <section className="container trust-strip"><div><Globe2 size={23}/><b>Made for your workflow</b><span>Useful tools, accessible anywhere.</span></div><div><ShieldCheck size={23}/><b>Privacy conscious</b><span>Browser-based processing where practical.</span></div><div><Zap size={23}/><b>Fast & simple</b><span>Get things done without extra software.</span></div></section>
